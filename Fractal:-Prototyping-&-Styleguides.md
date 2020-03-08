@@ -5,7 +5,7 @@ You need to install [Fractal](https://fractal.build/) and [point it](https://fra
 
 > IMPORTANT: Since this project will use a `/.env` file it also assumes a [public folder setup](https://github.com/bnomei/kirby3-with-public-folder-kit) for you Kirby installation to keep that file save!
 
-> NOTE: This example assumes you use `http://localhost` as your dev server in various places. Adjust it to your Valet, MAMP, XAMPP, Homestead etc.
+> NOTE: This example assumes you use `http://localhost.dev` as your dev server in various places. Adjust it to your Valet, MAMP, XAMPP, Homestead etc.
 
 ### Folder structure
 
@@ -121,14 +121,12 @@ yarn fractal-serve
 
 ## Dynamic Context Data
 
-
-
 ### KQL Plugin
 You need to install the [KQL Plugin](https://github.com/getkirby/kql).
 
 ### Allow basic auth and insecure connections to the Kirby API from localhost
 
-**/site/config/config.localhost.php**
+**/site/config/config.localhost.dev.php**
 ```php
 <?php
 return [
@@ -186,11 +184,15 @@ permissions:
 This must be done using the Panel and use a [secure password](https://randompasswordgen.com/). This example uses the email `api@localhost.com` but you can pick any you like – it does not have to exist.
 
 ### Create a .env file
+
+**/.env**
 ```dotenv
-KQL_BASEURL=http://localhost/api
-KQL_USER=api@localhost.com
+KQL_BASEURL=http://localhost.dev/api
+KQL_USER=api@localhost.dev
 KQL_PASSWORD=B9oF6E0Umjk24A22
 ```
+
+> NOTE: if you upload the `/public/ui` folder to your production server you also need to create a `.env` file on that server with matching `KQL_BASEURL` variable.
 
 ### Install node dependecies
 
