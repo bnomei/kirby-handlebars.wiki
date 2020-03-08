@@ -38,7 +38,7 @@ has joined Unesco’s list of "intangible heritage".
 </article>
 ```
 
-**http://localhost:80/blog/unesco-heritage**
+**localhost:80/blog/unesco-heritage**
 
 ```html
 <article id="unesco-heritage">
