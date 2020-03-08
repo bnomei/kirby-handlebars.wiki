@@ -1,5 +1,5 @@
 **Summary**
-You need to install [Fractal](https://fractal.build/) and [point it](https://fractal.build/guide/project-settings.html#the-fractal-js-file) to the the `/site/templates`-folder. You can use static json or yaml files to provide context data. To use the [KQL Plugin]() to provide dynamic context data (your actual content!) via [js promises](https://fractal.build/guide/core-concepts/configuration-files.html#configuration-file-formats) you also add a user with special permissions, a little js helper and a few more node dependencies.
+You need to install [Fractal](https://fractal.build/) and [point it](https://fractal.build/guide/project-settings.html#the-fractal-js-file) to the the `/site/templates`-folder. You can use static json or yaml files to provide context data. To use the [KQL Plugin](https://github.com/getkirby/kql) to provide dynamic context data (your actual content!) via [js promises](https://fractal.build/guide/core-concepts/configuration-files.html#configuration-file-formats) you also add a user with special permissions, a little js helper and a few more node dependencies.
 
 > This example will use [Yarn](https://yarnpkg.com/) to install the dependencies but NPM will do just fine.
 
@@ -51,20 +51,6 @@ fractal.web.set('static.path', __dirname + '/public');
 fractal.web.set('builder.dest', __dirname + '/dist/ui');
 ```
 
-### Node scripts
-
-Add these scripts to you package json.
-
-**package.json**
-```json
-{
-"scripts": {
-    "fractal-build": "rm -rf ./public/ui; fractal build; mv ./dist/ui ./public/ui",
-    "fractal-serve": "fractal start --sync"
-  },
-}
-```
-
 ### Preview Template
 
 Fractal can use a default template to render your templates into. This is useful to link to you own css and js files. Adjust this basic example to your needs.
@@ -85,7 +71,57 @@ Fractal can use a default template to render your templates into. This is useful
 </html>
 ```
 
+### Your templates and static context data
+
+**/site/templates/blog.hbs**
+```handlebars
+<h1>{{ page.title }}</h1>
+<nav>
+  <ol>
+    {{# posts }}
+    <li><a href="{{ url }}">{{ title }}</li>
+    {{/ posts }}
+  </ol>
+</nav>
+```
+
+**/site/templates/blog.config.yml**
+```yaml
+status: ready
+context:
+  page:
+    title: Blog
+  posts:
+    - title: A
+      url: http://localhost/blog/a
+    - title: B
+      url: http://localhost/blog/b
+    - title: C
+      url: http://localhost/blog/c
+```
+
+### Node scripts
+
+Add these scripts to you package json.
+
+**package.json**
+```json
+{
+"scripts": {
+    "fractal-build": "rm -rf ./public/ui; fractal build; mv ./dist/ui ./public/ui",
+    "fractal-serve": "fractal start --sync"
+  },
+}
+```
+
+You can now start prototyping with...
+```
+yarn fractal-serve
+```
+
 ## Dynamic Context Data
+
+
 
 ### KQL Plugin
 You need to install the [KQL Plugin](https://github.com/getkirby/kql).
