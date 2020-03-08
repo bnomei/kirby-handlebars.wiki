@@ -229,3 +229,42 @@ const kqlQuery = async function (query) {
 
 exports.query = kqlQuery;
 ```
+
+### KQL query file for template
+
+**/site/templates/blog.json**
+```json
+{
+  "select": {
+    "query": "page('blog')",
+    "title": true,
+    "posts": {
+      "query": "page.children.listed.flip.limit(10)",
+      "select": {
+        "title": true,
+        "url": true
+      }
+    }
+  }
+}
+```
+
+### dynamic context data for fractal
+
+**/site/templates/blog.config.js**
+```js
+const kql = require('./_kql');
+
+module.exports = {
+  context: {
+    page: kql.query(
+      require('./blog.json')
+    )
+  }
+};
+```
+
+You can now start the fractal server with...
+```
+yarn fractal-serve
+```
