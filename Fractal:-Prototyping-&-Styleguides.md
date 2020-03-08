@@ -83,9 +83,9 @@ Fractal can use a default template to render your templates into. This is useful
 <h1>{{ page.title }}</h1>
 <nav>
   <ol>
-    {{# posts }}
+    {{# page.posts }}
     <li><a href="{{ url }}">{{ title }}</li>
-    {{/ posts }}
+    {{/ page.posts }}
   </ol>
 </nav>
 ```
