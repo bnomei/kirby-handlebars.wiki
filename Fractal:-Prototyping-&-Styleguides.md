@@ -240,8 +240,8 @@ exports.query = kqlQuery;
 **/site/templates/blog.json**
 ```json
 {
-  "select": {
-    "query": "page('blog')",
+  "query": "page('blog')",
+  "select": {  
     "title": true,
     "posts": {
       "query": "page.children.listed.flip.limit(10)",
