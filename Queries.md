@@ -27,7 +27,7 @@ Art: twirling
 ----
 Text:
 On {{ page.date.toDate('d.m.Y') }} the Neapolitan art of pizza {{ page.art }} 
-has joined Unesco’s list of "intangible heritage".
+has joined Unesco’s list of intangible heritage.
 ```
 
 **/site/templates/post.hbs**
@@ -44,7 +44,7 @@ has joined Unesco’s list of "intangible heritage".
 <article id="unesco-heritage">
   <h2>Unesco heritage</h2>
   <p>On 07.12.2020 the Neapolitan art of pizza twirling 
-has joined Unesco’s list of "intangible heritage".</p>
+has joined Unesco’s list of intangible heritage.</p>
 </article>
 ```
 
