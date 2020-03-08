@@ -1,44 +1,14 @@
-For the template to render your content it needs to know which data to use as variables and list in handlebars. This plugin gives you several ways to provide this data.
+For the template to render your content it needs to know which data to use as variables and list in handlebars. This plugin gives you several ways to provide this data and you can use them all at once. The data from queries will be merged (recursively) with data from kql json files, controllers and models.
 
-## Queries only
+## Queries
 
-The plugin comes with some [build-in queries](https://github.com/bnomei/kirby3-handlebars/wiki/Queries#automatic-parsing-of-queries-in-all-fields) that you can use right out of the box. The queries will be available even if you provide data from additional sources like a controller.
+The plugin comes with some [build-in queries](https://github.com/bnomei/kirby3-handlebars/wiki/Queries#automatic-parsing-of-queries-in-all-fields) that you can use right out of the box. 
 
 ```handlebars
 <article id="{{ page.slug }}">
   <h2>{{ page.title }}</h2>
   {{ page.text }}
 </article>
-```
-
-## Controllers
-
-**/content/home/home.txt**
-```markdown
-Title: Home
-```
-
-**/site/controllers/home.php**
-```php
-<?php
-return function ($site, $page, $kirby) {
-    return [
-        'c'=> 'Cassia',
-        'counting' => [
-            ['label' => 1],
-            ['label' => 2],
-            ['label' => 3],
-        ],
-    ];
-};
-```
-
-**/site/templates/default.hbs**
-```handlebars
-{{ page.title }} of <i>{{ c }}</i>.
-<ul>
-{{#counting}}<li>{{ label }}</li>{{/counting}}
-</ul>
 ```
 
 ## KQL Plugin
@@ -70,6 +40,85 @@ This plugin can use the [KQL Plugin](https://github.com/getkirby/kql) to query t
       }
     }
   }
+}
+```
+
+## Controllers
+
+**/content/home/home.txt**
+```markdown
+Title: Home
+```
+
+**/site/controllers/home.php**
+```php
+<?php
+return function ($site, $page, $kirby) {
+    return [
+        'c'=> 'Cassia',
+        'counting' => [
+            ['label' => 1],
+            ['label' => 2],
+            ['label' => 3],
+        ],
+    ];
+};
+```
+
+**/site/templates/default.hbs**
+```handlebars
+{{ page.title }} of <i>{{ c }}</i>.
+<ul>
+{{# counting }}<li>{{ label }}</li>{{/ counting }}
+</ul>
+```
+
+## Models: Method
+
+**/site/models/home.php**
+```php
+<?php
+class HomePage extends Page
+{
+    public function handlebarsData(): array
+    {
+        return [
+            'c'=> 'Cassia',
+            'counting' => [
+                ['label' => 1],
+                ['label' => 2],
+                ['label' => 3],
+            ],
+        ];
+    }
+}
+```
+
+## Models: Extend model from Plugin and define exported methods
+
+```php
+<?php
+class HomePage extends \Bnomei\HandlebarsPage
+{
+    // declare what public methods to export
+    public static $handlebarsData = [
+        'c',        // $this->c()
+        'counting'  // $this->counting()
+    ];
+
+    public function c(): string
+    {
+        return 'Cassia';
+    }
+ 
+    public function counting(): array
+    {
+        return [
+            ['label' => 1],
+            ['label' => 2],
+            ['label' => 3],
+        ];
+    }
 }
 ```
 
