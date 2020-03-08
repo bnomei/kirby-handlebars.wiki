@@ -1,4 +1,9 @@
-**Summary**
+**Brief**
+
+This document will show you how to setup Fractal to link your handlebars templates to your actual site content.
+
+**Overview**
+
 You need to install [Fractal](https://fractal.build/) and [point it](https://fractal.build/guide/project-settings.html#the-fractal-js-file) to the the `/site/templates`-folder. You can use static json or yaml files to provide context data. To use the [KQL Plugin](https://github.com/getkirby/kql) to provide dynamic context data (your actual content!) via [js promises](https://fractal.build/guide/core-concepts/configuration-files.html#configuration-file-formats) you also add a user with special permissions, a little js helper and a few more node dependencies.
 
 > This example will use [Yarn](https://yarnpkg.com/) to install the dependencies but NPM will do just fine.
