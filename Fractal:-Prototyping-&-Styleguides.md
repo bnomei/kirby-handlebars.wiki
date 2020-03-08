@@ -189,7 +189,7 @@ permissions:
 
 ```
 
-### Create a User with Role `API`
+### Create a User with Role API
 
 This must be done using the Panel and use a [secure password](https://randompasswordgen.com/). This example uses the email `api@localhost.dev` but you can pick any you like – it does not have to exist.
 
