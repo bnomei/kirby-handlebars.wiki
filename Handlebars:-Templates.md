@@ -20,9 +20,9 @@ This plugin can use the [KQL Plugin](https://github.com/getkirby/kql) to query t
 <h1>{{ page.title }}</h1>
 <nav>
   <ol>
-    {{# posts }}
+    {{# page.posts }}
     <li><a href="{{ url }}">{{ title }}</li>
-    {{/ posts }}
+    {{/ page.posts }}
   </ol>
 </nav>
 ```
