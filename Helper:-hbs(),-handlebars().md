@@ -8,13 +8,16 @@ Render unto {{ c }} the things that are {{ c }}'s, and unto {{ g }} the things t
 **/site/templates/nonhbstemplate.php**
 ```php
 <?php
-    // echo template 'render-unto'
-    // data from site/controllers/home.php merged with custom array
-    hbs('render-unto', ['c'=> 'Caesar', 'g'=>'God']); 
+// echo template 'render-unto'
+// data from site/controllers/home.php merged with custom array
+hbs('render-unto', ['c'=> 'Caesar', 'g'=>'God']);
+```
+> Render unto Caesar the things that are Caesar's, and unto God the things that are God's.
 
-    // return template 'render-unto'
-    $string = hbs('render-unto', ['c' => 'Cat', 'g' => 'Dog'], true);
+```php
+// return template 'render-unto'
+$string = hbs('render-unto', ['c' => 'Cat', 'g' => 'Dog'], true);
+echo $string;
 ```
 
-> Render unto Caesar the things that are Caesar's, and unto God the things that are God's.
 > Render unto Cat the things that are Cat's, and unto Dog the things that are Dog's.
