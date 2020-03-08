@@ -20,7 +20,7 @@ You need to install [Fractal](https://fractal.build/) and [point it](https://fra
 - `/dist/ui/`: export folder for styleguide
 - `/public/index.php`: your index.php in public folder setup
 - `/public/ui`: styleguide will be copied here post build
-- `/site/templates/`: you templates
+- `/site/templates/`: your templates
 - `/site/templates/_preview.hbs`: fractals preview template
 - `/site/templates/partials/`: your partials
 - `/site/ui-docs`: folder for fractals styleguide docs (markdown files)
@@ -186,7 +186,7 @@ permissions:
 
 ### Create a User with Role `API`
 
-This must be done using the Panel and use a [secure password](https://randompasswordgen.com/). This example uses the email `api@localhost.com` but you can pick any you like – it does not have to exist.
+This must be done using the Panel and use a [secure password](https://randompasswordgen.com/). This example uses the email `api@localhost.dev` but you can pick any you like – it does not have to exist.
 
 ### Create a .env file
 
