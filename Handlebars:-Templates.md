@@ -32,6 +32,7 @@ This plugin can use the [KQL Plugin](https://github.com/getkirby/kql) to query t
 ```json
 {
   "select": {
+    "title": true,
     "posts": {
       "query": "page.children.listed.flip.limit(10)",
       "select": {
