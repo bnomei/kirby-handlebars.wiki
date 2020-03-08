@@ -1,0 +1,3 @@
+- unzip [master.zip](https://github.com/bnomei/kirby3-handlebars/archive/master.zip) as folder `site/plugins/kirby3-handlebars` or
+- `git submodule add https://github.com/bnomei/kirby3-handlebars.git site/plugins/kirby3-handlebars` or
+- `composer require bnomei/kirby3-handlebars`
