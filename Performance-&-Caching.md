@@ -8,7 +8,7 @@ Render output is **not** cached by default. You can activate it using the `rende
 
 ## Cache using the Lapse Plugin
 
-A faster and more robust solution would be to utilize the [Lapse Plugin](https://github.com/bnomei/kirby3-lapse) inside the controllers. It can automatically and efficiently take care of tracking the modification of Kirby Objects **without** creating a data hash. Further more Kirby Objects will automatically be stored as `array/string/int/float/bool/null`. For example you do not have to call `->value()` on every field.
+A faster and more robust solution would be to utilize the [Lapse Plugin](https://github.com/bnomei/kirby3-lapse) inside the controllers or models. It can automatically and efficiently take care of tracking the modification of Kirby Objects **without** creating a data hash. Further more Kirby Objects will automatically be stored as `array/string/int/float/bool/null`. For example you do not have to call `->value()` on every field.
 
 ## Settings
 
