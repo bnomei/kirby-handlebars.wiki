@@ -124,6 +124,11 @@ You can now start prototyping with...
 yarn fractal-serve
 ```
 
+Or create the styleguide with...
+```
+yarn fractal-build
+```
+
 ## Dynamic Context Data
 
 ### KQL Plugin
