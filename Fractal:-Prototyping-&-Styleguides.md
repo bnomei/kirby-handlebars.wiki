@@ -113,8 +113,8 @@ Add these scripts to you package json.
 ```json
 {
 "scripts": {
-    "fractal-build": "rm -rf ./public/ui; fractal build; mv ./dist/ui ./public/ui",
-    "fractal-serve": "fractal start --sync"
+    "fractal-serve": "fractal start --sync",
+    "fractal-build": "rm -rf ./public/ui; fractal build; mv ./dist/ui ./public/ui"
   },
 }
 ```
