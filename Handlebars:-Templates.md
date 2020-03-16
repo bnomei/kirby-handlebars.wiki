@@ -31,7 +31,7 @@ This plugin can use the [KQL Plugin](https://github.com/getkirby/kql) to query t
 
 ```json
 {
-  "query": "page('blog')",
+  "query": "page",
   "select": {  
     "title": true,
     "posts": {
