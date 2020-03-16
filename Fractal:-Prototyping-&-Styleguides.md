@@ -245,7 +245,7 @@ exports.query = kqlQuery;
 **/site/templates/blog.json**
 ```json
 {
-  "query": "page('blog')",
+  "query": "page",
   "select": {  
     "title": true,
     "posts": {
@@ -268,7 +268,10 @@ const kql = require('./_kql');
 module.exports = {
   context: {
     page: kql.query(
-      require('./blog.json')
+       {
+          ...require('./blog.json'),
+          ...{ query: "page('blog')" }
+       }
     )
   }
 };
