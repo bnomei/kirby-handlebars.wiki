@@ -222,7 +222,7 @@ const axios = require('axios');
 
 const instance = axios.create({
   baseURL: process.env.KQL_BASEURL,
-  timeout: 1000,
+  timeout: 5000,
   auth: {
     username: process.env.KQL_USER,
     password: process.env.KQL_PASSWORD
