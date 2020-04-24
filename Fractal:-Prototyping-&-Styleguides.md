@@ -233,7 +233,7 @@ const instance = axios.create({
 const kqlQuery = async function (query) {
   let response = await instance.get('query', {
     data: query
-  });
+  }).catch(error => console.log(error));
   return response.data.result;
 };
 
