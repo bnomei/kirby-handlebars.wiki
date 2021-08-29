@@ -259,6 +259,13 @@ exports.query = kqlQuery;
 }
 ```
 
+You can verify your setup with a tool like [httpie](https://httpie.io).
+
+```bash
+http -a api@localhost.dev:B9oF6E0Umjk24A22 POST localhost.dev/api/query < site/templates/blog.json
+```
+
+
 ### dynamic context data for fractal
 
 **/site/templates/blog.config.js**
